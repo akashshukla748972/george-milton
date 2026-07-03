@@ -50,35 +50,26 @@ const wordReveal = {
   }),
 };
 
-/* ---------- LOGO WORDMARK ---------- */
-const Logo = ({ light = false }) => (
-  <a href="#top" className="flex items-center gap-3 select-none" aria-label="George & Milton home">
-    <span
-      className={`inline-flex h-9 w-9 items-center justify-center rounded-full border ${
-        light ? 'border-white/30 text-white' : 'border-ink-900/25 text-ink-900'
-      }`}
-      aria-hidden="true"
+/* ---------- LOGO ---------- */
+const Logo = ({ light = false, size = 'sm' }) => {
+  const src = light ? '/logo-light.png' : '/logo-dark.png';
+  const dim = size === 'lg' ? 'h-16 w-16 md:h-20 md:w-20' : 'h-12 w-12 md:h-14 md:w-14';
+  return (
+    <a
+      href="#top"
+      className="group flex items-center gap-3 select-none"
+      aria-label="George & Milton home"
     >
-      <span className="font-serif text-[15px] leading-none tracking-tight">G<span className="mx-[1px] opacity-70">&amp;</span>M</span>
-    </span>
-    <span className="hidden sm:flex flex-col leading-none">
-      <span
-        className={`font-serif text-[17px] tracking-wide ${
-          light ? 'text-white' : 'text-ink-900'
-        }`}
-      >
-        George <span className="opacity-70">&amp;</span> Milton
-      </span>
-      <span
-        className={`mt-1 text-[9px] uppercase tracking-[0.28em] ${
-          light ? 'text-white/60' : 'text-ink-900/55'
-        }`}
-      >
-        People &nbsp;·&nbsp; Culture &nbsp;·&nbsp; Advisory
-      </span>
-    </span>
-  </a>
-);
+      <img
+        src={src}
+        alt="George & Milton"
+        className={`${dim} object-contain transition-transform duration-500 group-hover:scale-[1.03]`}
+        style={{ imageRendering: 'auto' }}
+      />
+      <span className="sr-only">George & Milton</span>
+    </a>
+  );
+};
 
 /* ---------- NAVIGATION ---------- */
 const Nav = () => {
